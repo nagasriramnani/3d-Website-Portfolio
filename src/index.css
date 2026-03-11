@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Hide Unicorn Studio watermark ─── */
+[data-us-project]+div,
+[data-us-project]~div:not([data-us-project]),
+div[style*="unicorn"],
+a[href*="unicorn.studio"],
+a[href*="unicorn"],
+div[class*="us-badge"],
+div[class*="us-watermark"],
+div[class*="unicorn"],
+iframe[src*="unicorn"],
+#unicorn-bg+div,
+#unicorn-bg~div:not(:first-child) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  z-index: -9999 !important;
+}
+
+/* ═══════════════════════════════════════════
+   AI COMMAND CENTER — Design System
+   ═══════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* Neural AI Control Room Palette */
+    --background: 222 60% 3%;
+    /* #06080F */
+    --foreground: 213 60% 93%;
+    /* #E6F1FF */
+
+    --card: 216 40% 5%;
+    /* #0D1117 */
+    --card-foreground: 213 60% 93%;
+
+    --popover: 216 40% 5%;
+    --popover-foreground: 213 60% 93%;
+
+    --primary: 187 100% 50%;
+    /* #00E5FF — Neon Cyan */
+    --primary-foreground: 222 60% 3%;
+
+    --secondary: 263 84% 52%;
+    /* #7C3AED — Deep Purple */
+    --secondary-foreground: 213 60% 93%;
+
+    --accent: 157 100% 50%;
+    /* #00FFA3 — Neon Green */
+    --accent-foreground: 222 60% 3%;
+
+    --muted: 222 30% 15%;
+    /* #1A1F35 */
+    --muted-foreground: 219 15% 55%;
+    /* #8892B0 */
+
+    --destructive: 4 85% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 215 30% 16%;
+    /* #1E293B */
+    --input: 215 30% 16%;
+    --ring: 187 100% 50%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+
+  /* ─── TEXT GLOW ──────────────────────────── */
+  .text-glow {
+    text-shadow:
+      0 0 10px rgba(0, 229, 255, 0.5),
+      0 0 20px rgba(0, 229, 255, 0.25),
+      0 0 40px rgba(0, 229, 255, 0.1);
+  }
+
+  .text-glow-accent {
+    text-shadow:
+      0 0 10px rgba(0, 255, 163, 0.5),
+      0 0 20px rgba(0, 255, 163, 0.25);
+  }
+
+  .text-glow-secondary {
+    text-shadow:
+      0 0 10px rgba(124, 58, 237, 0.5),
+      0 0 20px rgba(124, 58, 237, 0.25);
+  }
+
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  /* ─── NEURAL GRID BACKGROUND ─────────────── */
+  .neural-grid-bg {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0, 229, 255, 0.06) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  /* ─── HUD BORDER ─────────────────────────── */
+  .hud-border {
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    box-shadow:
+      0 0 15px rgba(0, 229, 255, 0.05),
+      inset 0 0 15px rgba(0, 229, 255, 0.02);
+  }
+
+  .hud-border-hover:hover {
+    border-color: rgba(0, 229, 255, 0.35);
+    box-shadow:
+      0 0 20px rgba(0, 229, 255, 0.12),
+      inset 0 0 20px rgba(0, 229, 255, 0.04);
+  }
+
+  /* ─── GLASS PANELS ──────────────────────── */
+  .glass-dark-panel {
+    background: rgba(13, 17, 23, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 229, 255, 0.1);
+  }
+
+  /* ─── SCROLLBAR HIDE ─────────────────────── */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ─── STATUS INDICATORS ──────────────────── */
+  .status-online {
+    @apply w-2 h-2 rounded-full bg-[#00FFA3];
+    box-shadow: 0 0 6px rgba(0, 255, 163, 0.6);
+  }
+
+  .status-active {
+    @apply w-2 h-2 rounded-full bg-[#00E5FF];
+    box-shadow: 0 0 6px rgba(0, 229, 255, 0.6);
+  }
+
+  /* ─── CINEMATIC LEGACY ───────────────────── */
+  .tracking-cinematic {
+    letter-spacing: 0.2em;
+  }
+
+  .poster-aspect {
+    aspect-ratio: 2 / 3;
+  }
+}
